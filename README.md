@@ -14,7 +14,7 @@
   <a href="https://github.com/kevinboss/heartbeat"><img src="https://raw.githubusercontent.com/kevinboss/heartbeat/main/badges/kevinboss_flaui-cli.svg" alt="Heartbeat"></a>
 </p>
 
-> This project is being developed using AI development tools. However, every line of code is reviewed and approved by a human before being committed.
+> I build this project with AI coding tools. I own the design, read selected parts of the implementation, and test every change thoroughly before it ships.
 
 `flaui-cli` drives Windows desktop applications from the command line through
 FlaUI (UIA3). A per-session background daemon holds the target app's UI
