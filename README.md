@@ -22,17 +22,17 @@ Automation tree and assigns short element refs such as `w1e3`. You snapshot the
 active window to see the tree, then act on refs through UI Automation patterns
 without moving the mouse or stealing focus.
 
-Install on Windows with Winget:
-
-```powershell
-winget install kevinboss.flaui-cli
-```
-
-Or with Scoop:
+Install on Windows with Scoop:
 
 ```powershell
 scoop bucket add maple 'https://github.com/kevinboss/maple.git'
 scoop install flaui-cli
+```
+
+Or with Winget, once the package is approved in [winget-pkgs](https://github.com/microsoft/winget-pkgs/pull/463426):
+
+```powershell
+winget install kevinboss.flaui-cli
 ```
 
 You can also download `flaui-cli.exe` from the
