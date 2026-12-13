@@ -18,4 +18,4 @@ jobs:
           global-json-file: global.json
 
       - name: Build
-        run: dotnet build src/flaui-cli.slnx -c Release -r win-x64
+        run: dotnet build src/flaui-cli.slnx -c Release
