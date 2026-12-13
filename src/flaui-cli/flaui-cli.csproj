@@ -7,7 +7,6 @@
 
     <!-- PackAsTool can't be used: FlaUI needs a -windows TFM, which global tools reject.
          Ship as a self-contained single-file exe instead (the haus / port model). -->
-    <Version>0.1.0</Version>
     <Authors>kevinboss</Authors>
     <Description>Playwright-style CLI for driving Windows desktop apps via FlaUI / UIA3.</Description>
   </PropertyGroup>
