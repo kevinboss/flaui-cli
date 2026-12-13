@@ -30,7 +30,7 @@ public sealed class UiaWorker : IDisposable
     public T Run<T>(Func<T> func)
     {
         // Never call Run from inside a queued action: the worker is single-threaded and would deadlock.
-        var box = new ResultBox<T>();
+        using var box = new ResultBox<T>();
         _queue.Add(() =>
         {
             try { box.Value = func(); }
@@ -46,10 +46,12 @@ public sealed class UiaWorker : IDisposable
 
     public void Dispose() => _queue.CompleteAdding();
 
-    private sealed class ResultBox<T>
+    private sealed class ResultBox<T> : IDisposable
     {
         public T? Value;
         public Exception? Error;
         public readonly ManualResetEventSlim Done = new(false);
+
+        public void Dispose() => Done.Dispose();
     }
 }

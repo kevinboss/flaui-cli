@@ -1,5 +1,4 @@
 using System.Runtime.InteropServices;
-using System.Text;
 
 namespace FlauiCli.Ipc;
 
@@ -16,8 +15,8 @@ internal static class NativeSpawn
 
     public static void SpawnDetached(string fileName, string arguments)
     {
-        // CreateProcessW may write into lpCommandLine, so it must be a mutable buffer (StringBuilder).
-        var commandLine = new StringBuilder().Append('"').Append(fileName).Append("\" ").Append(arguments);
+        // CreateProcessW may write into lpCommandLine, so it must be a mutable buffer (a null-terminated char array).
+        var commandLine = $"\"{fileName}\" {arguments}\0".ToCharArray();
         var startup = new STARTUPINFO { cb = Marshal.SizeOf<STARTUPINFO>() };
 
         var ok = CreateProcessW(
@@ -36,7 +35,7 @@ internal static class NativeSpawn
     [return: MarshalAs(UnmanagedType.Bool)]
     private static extern bool CreateProcessW(
         string? lpApplicationName,
-        StringBuilder lpCommandLine,
+        char[] lpCommandLine,
         IntPtr lpProcessAttributes,
         IntPtr lpThreadAttributes,
         bool bInheritHandles,

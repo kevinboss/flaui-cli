@@ -4,6 +4,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
     <!-- FlaUI / UIA3 is Windows-only; a -windows TFM is required. The versioned TFM projects the
          WinRT APIs that `ocr` uses (Windows.Media.Ocr). -->
   </PropertyGroup>

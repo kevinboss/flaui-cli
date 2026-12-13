@@ -15,8 +15,8 @@ internal static class WindowHitTest
     {
         var hwnd = WindowFromPoint(new POINT { X = point.X, Y = point.Y });
         if (hwnd == IntPtr.Zero) return false;
-        GetWindowThreadProcessId(GetAncestor(hwnd, GA_ROOT), out var owner);
-        return owner == processId;
+        var threadId = GetWindowThreadProcessId(GetAncestor(hwnd, GA_ROOT), out var owner);
+        return threadId != 0 && owner == processId;
     }
 
     [StructLayout(LayoutKind.Sequential)]
