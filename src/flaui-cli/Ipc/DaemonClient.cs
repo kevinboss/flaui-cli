@@ -85,7 +85,8 @@ internal static class DaemonClient
         var processName = Path.GetFileNameWithoutExtension(processPath);
         if (string.Equals(processName, "dotnet", StringComparison.OrdinalIgnoreCase))
         {
-            var dll = Assembly.GetEntryAssembly()?.Location ?? "";
+            var name = Assembly.GetEntryAssembly()?.GetName().Name ?? "flaui-cli";
+            var dll = Path.Combine(AppContext.BaseDirectory, name + ".dll");
             return (processPath, $"\"{dll}\" ");
         }
         return (processPath, "");
