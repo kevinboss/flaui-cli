@@ -10,7 +10,8 @@ public partial class MainWindow : Window
     {
         var name = string.IsNullOrWhiteSpace(InputBox.Text) ? "World" : InputBox.Text.Trim();
         var greeting = $"Hello, {name}!";
-        if (ShoutCheck.IsChecked == true) greeting = greeting.ToUpperInvariant();
+        if (ShoutCheck.IsChecked == true)
+            greeting = greeting.ToUpperInvariant();
         OutputLabel.Text = greeting;
     }
 }

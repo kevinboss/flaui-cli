@@ -20,8 +20,12 @@ internal sealed class AgentClient(int processId)
         var writer = new StreamWriter(pipe) { AutoFlush = true };
         var reader = new StreamReader(pipe);
         writer.WriteLine(JsonSerializer.Serialize(call, Protocol.Json));
-        var line = reader.ReadLine() ?? throw new IOException("The in-process agent closed the connection without replying.");
-        return JsonSerializer.Deserialize<AgentReply>(line, Protocol.Json) ?? throw new IOException("The in-process agent sent an empty reply.");
+        var line = reader.ReadLine()
+            ?? throw new IOException(
+                "The in-process agent closed the connection without replying."
+            );
+        return JsonSerializer.Deserialize<AgentReply>(line, Protocol.Json)
+            ?? throw new IOException("The in-process agent sent an empty reply.");
     }
 
     /// <summary>Block until the agent reports the app's WPF Application exists.</summary>
@@ -30,20 +34,25 @@ internal sealed class AgentClient(int processId)
         var deadline = DateTime.UtcNow + timeout;
         while (DateTime.UtcNow < deadline)
         {
-            if (appExited()) throw new InvalidOperationException("The app exited before the in-process agent came up.");
+            if (appExited())
+                throw new InvalidOperationException(
+                    "The app exited before the in-process agent came up."
+                );
             try
             {
-                if (Send(new AgentCall { Cmd = "ping" }, TimeSpan.FromMilliseconds(500)).Value == "ready") return;
+                if (
+                    Send(new AgentCall { Cmd = "ping" }, TimeSpan.FromMilliseconds(500)).Value
+                    == "ready"
+                )
+                    return;
             }
-            catch (TimeoutException)
-            {
-            }
-            catch (IOException)
-            {
-            }
+            catch (TimeoutException) { }
+            catch (IOException) { }
             Thread.Sleep(250);
         }
-        throw new TimeoutException("The in-process agent did not come up. In-process mode needs a WPF app on .NET 8 or later.");
+        throw new TimeoutException(
+            "The in-process agent did not come up. In-process mode needs a WPF app on .NET 8 or later."
+        );
     }
 }
 

@@ -24,8 +24,24 @@ public sealed class OcrSettings : GlobalSettings
 
 public sealed class OcrCommand : Command<OcrSettings>
 {
-    public override int Execute(CommandContext context, OcrSettings settings, CancellationToken cancellationToken) =>
-        Renderer.Print(settings, DaemonClient.Send(settings.ResolveSession(), new DaemonRequest { Cmd = "ocr", Ref = settings.Ref, Words = settings.Words, Lang = settings.Lang }));
+    public override int Execute(
+        CommandContext context,
+        OcrSettings settings,
+        CancellationToken cancellationToken
+    ) =>
+        Renderer.Print(
+            settings,
+            DaemonClient.Send(
+                settings.ResolveSession(),
+                new DaemonRequest
+                {
+                    Cmd = "ocr",
+                    Ref = settings.Ref,
+                    Words = settings.Words,
+                    Lang = settings.Lang,
+                }
+            )
+        );
 }
 
 public sealed class ClickAtSettings : GlobalSettings
@@ -41,7 +57,8 @@ public sealed class ClickAtSettings : GlobalSettings
     [SuppressMessage(
         "Naming",
         "CA1720:Identifier contains type name",
-        Justification = "Double-click, next to Right for right-click. Nothing outside this repository references it.")]
+        Justification = "Double-click, next to Right for right-click. Nothing outside this repository references it."
+    )]
     [CommandOption("--double")]
     [Description("Double-click instead of a single click.")]
     public bool Double { get; set; }
@@ -53,6 +70,23 @@ public sealed class ClickAtSettings : GlobalSettings
 
 public sealed class ClickAtCommand : Command<ClickAtSettings>
 {
-    public override int Execute(CommandContext context, ClickAtSettings settings, CancellationToken cancellationToken) =>
-        Renderer.Print(settings, DaemonClient.Send(settings.ResolveSession(), new DaemonRequest { Cmd = "click-at", X = settings.X, Y = settings.Y, Double = settings.Double, Right = settings.Right }));
+    public override int Execute(
+        CommandContext context,
+        ClickAtSettings settings,
+        CancellationToken cancellationToken
+    ) =>
+        Renderer.Print(
+            settings,
+            DaemonClient.Send(
+                settings.ResolveSession(),
+                new DaemonRequest
+                {
+                    Cmd = "click-at",
+                    X = settings.X,
+                    Y = settings.Y,
+                    Double = settings.Double,
+                    Right = settings.Right,
+                }
+            )
+        );
 }

@@ -14,15 +14,23 @@ internal static class AgentDeployer
 
     public static string Extract()
     {
-        var host = Assembly.GetEntryAssembly() ?? throw new InvalidOperationException("No entry assembly to read the agent from.");
+        var host = Assembly.GetEntryAssembly()
+            ?? throw new InvalidOperationException("No entry assembly to read the agent from.");
         using var stream = host.GetManifestResourceStream(ResourceName)
-            ?? throw new InvalidOperationException("This flaui-cli build does not carry the in-process agent.");
+            ?? throw new InvalidOperationException(
+                "This flaui-cli build does not carry the in-process agent."
+            );
         using var buffer = new MemoryStream();
         stream.CopyTo(buffer);
         var bytes = buffer.ToArray();
 
         var hash = Convert.ToHexString(SHA256.HashData(bytes))[..16];
-        var dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "flaui-cli", "agent", hash);
+        var dir = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "flaui-cli",
+            "agent",
+            hash
+        );
         var path = Path.Combine(dir, ResourceName);
         if (!File.Exists(path))
         {

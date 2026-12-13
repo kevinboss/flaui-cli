@@ -13,13 +13,13 @@ namespace FlauiCli.Ipc;
 internal static class DaemonClient
 {
     /// <summary>Send a command, starting the daemon if it isn't already running.</summary>
-    public static DaemonResponse Send(string session, DaemonRequest request)
-        => Exchange(session, request, autoStart: true)
-           ?? new DaemonResponse { Ok = false, Error = "no response from daemon" };
+    public static DaemonResponse Send(string session, DaemonRequest request) =>
+        Exchange(session, request, autoStart: true)
+        ?? new DaemonResponse { Ok = false, Error = "no response from daemon" };
 
     /// <summary>Send only if a daemon is already running; returns null if none is.</summary>
-    public static DaemonResponse? SendIfRunning(string session, DaemonRequest request)
-        => Exchange(session, request, autoStart: false);
+    public static DaemonResponse? SendIfRunning(string session, DaemonRequest request) =>
+        Exchange(session, request, autoStart: false);
 
     private static DaemonResponse? Exchange(string session, DaemonRequest request, bool autoStart)
     {
@@ -27,7 +27,8 @@ internal static class DaemonClient
         var client = TryConnect(pipeName, TimeSpan.FromMilliseconds(300));
         if (client is null)
         {
-            if (!autoStart) return null;
+            if (!autoStart)
+                return null;
             SpawnDaemon(session, pipeName);
             client = ConnectWithRetry(pipeName, TimeSpan.FromSeconds(20));
         }
@@ -38,13 +39,20 @@ internal static class DaemonClient
             var reader = new StreamReader(client);
             writer.WriteLine(JsonSerializer.Serialize(request, Protocol.Json));
             var line = reader.ReadLine();
-            return line is null ? null : JsonSerializer.Deserialize<DaemonResponse>(line, Protocol.Json);
+            return line is null
+                ? null
+                : JsonSerializer.Deserialize<DaemonResponse>(line, Protocol.Json);
         }
     }
 
     private static NamedPipeClientStream? TryConnect(string pipeName, TimeSpan timeout)
     {
-        var client = new NamedPipeClientStream(".", pipeName, PipeDirection.InOut, PipeOptions.Asynchronous);
+        var client = new NamedPipeClientStream(
+            ".",
+            pipeName,
+            PipeDirection.InOut,
+            PipeOptions.Asynchronous
+        );
         try
         {
             client.Connect((int)timeout.TotalMilliseconds);
@@ -63,7 +71,8 @@ internal static class DaemonClient
         while (DateTime.UtcNow < deadline)
         {
             var client = TryConnect(pipeName, TimeSpan.FromMilliseconds(250));
-            if (client is not null) return client;
+            if (client is not null)
+                return client;
             Thread.Sleep(100);
         }
         throw new IOException($"Timed out waiting for the daemon on pipe '{pipeName}'.");
@@ -72,7 +81,10 @@ internal static class DaemonClient
     private static void SpawnDaemon(string session, string pipeName)
     {
         var (fileName, prefix) = SelfInvocation();
-        NativeSpawn.SpawnDetached(fileName, $"{prefix}--daemon --session \"{session}\" --pipe \"{pipeName}\"");
+        NativeSpawn.SpawnDetached(
+            fileName,
+            $"{prefix}--daemon --session \"{session}\" --pipe \"{pipeName}\""
+        );
     }
 
     /// <summary>
@@ -98,9 +110,12 @@ internal static class DaemonClient
     {
         try
         {
-            return Directory.EnumerateFiles(@"\\.\pipe\")
+            return Directory
+                .EnumerateFiles(@"\\.\pipe\")
                 .Select(Path.GetFileName)
-                .Where(n => n is not null && n.StartsWith(Protocol.PipePrefix, StringComparison.Ordinal))
+                .Where(n =>
+                    n is not null && n.StartsWith(Protocol.PipePrefix, StringComparison.Ordinal)
+                )
                 .Select(n => n![Protocol.PipePrefix.Length..])
                 .OrderBy(n => n, StringComparer.Ordinal)
                 .ToList();
@@ -108,7 +123,9 @@ internal static class DaemonClient
         catch (Exception ex)
         {
             if (Environment.GetEnvironmentVariable("FLAUI_CLI_DEBUG") == "1")
-                Console.Error.WriteLine($"[list] pipe enumeration failed: {ex.GetType().Name}: {ex.Message}");
+                Console.Error.WriteLine(
+                    $"[list] pipe enumeration failed: {ex.GetType().Name}: {ex.Message}"
+                );
             return [];
         }
     }
@@ -120,9 +137,20 @@ internal static class DaemonClient
         var killed = 0;
         foreach (var p in Process.GetProcessesByName("flaui-cli"))
         {
-            if (p.Id == self) continue;
-            try { p.Kill(); killed++; } catch { /* already gone or access denied */ }
-            finally { p.Dispose(); }
+            if (p.Id == self)
+                continue;
+            try
+            {
+                p.Kill();
+                killed++;
+            }
+            catch
+            { /* already gone or access denied */
+            }
+            finally
+            {
+                p.Dispose();
+            }
         }
         return killed;
     }

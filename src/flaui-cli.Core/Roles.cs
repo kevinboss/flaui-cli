@@ -12,8 +12,14 @@ public static class Roles
     public static string Of(AutomationElement el)
     {
         ControlType ct;
-        try { ct = el.ControlType; }
-        catch { return "element"; }
+        try
+        {
+            ct = el.ControlType;
+        }
+        catch
+        {
+            return "element";
+        }
         return ct switch
         {
             ControlType.Button => "button",
@@ -65,10 +71,31 @@ public static class Roles
 
     /// <summary>Interactive or structural roles worth showing even when they have no name.</summary>
     public static bool IsAlwaysShown(string role) =>
-        role is "button" or "textbox" or "checkbox" or "radio" or "combobox" or "listitem"
-            or "menuitem" or "tab" or "treeitem" or "link" or "slider" or "spinner"
-            or "window" or "group" or "list" or "tree" or "tablist" or "menu" or "menubar"
-            or "toolbar" or "grid" or "table" or "document" or "row";
+        role
+            is "button"
+                or "textbox"
+                or "checkbox"
+                or "radio"
+                or "combobox"
+                or "listitem"
+                or "menuitem"
+                or "tab"
+                or "treeitem"
+                or "link"
+                or "slider"
+                or "spinner"
+                or "window"
+                or "group"
+                or "list"
+                or "tree"
+                or "tablist"
+                or "menu"
+                or "menubar"
+                or "toolbar"
+                or "grid"
+                or "table"
+                or "document"
+                or "row";
 
     /// <summary>Roles whose current value is useful to show inline (e.g. a textbox's text).</summary>
     public static bool CarriesValue(string role) =>

@@ -18,7 +18,11 @@
 
   <ItemGroup>
     <ProjectReference Include="..\flaui-cli.Core\flaui-cli.Core.csproj" />
-    <ProjectReference Include="..\flaui-cli.Agent\flaui-cli.Agent.csproj" ReferenceOutputAssembly="false" GlobalPropertiesToRemove="RuntimeIdentifier;SelfContained;PublishSingleFile" />
+    <ProjectReference
+      Include="..\flaui-cli.Agent\flaui-cli.Agent.csproj"
+      ReferenceOutputAssembly="false"
+      GlobalPropertiesToRemove="RuntimeIdentifier;SelfContained;PublishSingleFile"
+    />
   </ItemGroup>
 
   <ItemGroup>

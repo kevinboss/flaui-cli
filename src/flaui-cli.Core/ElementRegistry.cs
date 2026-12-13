@@ -21,7 +21,8 @@ public sealed class ElementRegistry
     public string GetOrAddWindow(AutomationElement window)
     {
         var key = RuntimeKey(window);
-        if (key != null && _byRuntime.TryGetValue(key, out var hit)) return hit.Reference;
+        if (key != null && _byRuntime.TryGetValue(key, out var hit))
+            return hit.Reference;
         var reference = "w" + (++_windowCounter);
         Store(reference, key, window);
         return reference;
@@ -30,7 +31,8 @@ public sealed class ElementRegistry
     public string GetOrAddElement(string windowRef, AutomationElement element)
     {
         var key = RuntimeKey(element);
-        if (key != null && _byRuntime.TryGetValue(key, out var hit)) return hit.Reference;
+        if (key != null && _byRuntime.TryGetValue(key, out var hit))
+            return hit.Reference;
         _elementCounters.TryGetValue(windowRef, out var n);
         _elementCounters[windowRef] = ++n;
         var reference = $"{windowRef}e{n}";
@@ -48,7 +50,8 @@ public sealed class ElementRegistry
     {
         var known = new Known(reference, runtimeKey, element);
         _byRef[reference] = known;
-        if (runtimeKey != null) _byRuntime[runtimeKey] = known;
+        if (runtimeKey != null)
+            _byRuntime[runtimeKey] = known;
     }
 
     internal static string? RuntimeKey(AutomationElement element)

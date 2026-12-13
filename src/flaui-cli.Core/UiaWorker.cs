@@ -33,16 +33,31 @@ public sealed class UiaWorker : IDisposable
         using var box = new ResultBox<T>();
         _queue.Add(() =>
         {
-            try { box.Value = func(); }
-            catch (Exception ex) { box.Error = ex; }
-            finally { box.Done.Set(); }
+            try
+            {
+                box.Value = func();
+            }
+            catch (Exception ex)
+            {
+                box.Error = ex;
+            }
+            finally
+            {
+                box.Done.Set();
+            }
         });
         box.Done.Wait();
-        if (box.Error != null) throw box.Error;
+        if (box.Error != null)
+            throw box.Error;
         return box.Value!;
     }
 
-    public void Run(Action action) => Run<object?>(() => { action(); return null; });
+    public void Run(Action action) =>
+        Run<object?>(() =>
+        {
+            action();
+            return null;
+        });
 
     public void Dispose() => _queue.CompleteAdding();
 

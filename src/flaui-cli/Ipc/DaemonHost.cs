@@ -19,15 +19,33 @@ internal static class DaemonHost
         while (true)
         {
             using var server = new NamedPipeServerStream(
-                pipeName, PipeDirection.InOut, 1, PipeTransmissionMode.Byte, PipeOptions.Asynchronous);
+                pipeName,
+                PipeDirection.InOut,
+                1,
+                PipeTransmissionMode.Byte,
+                PipeOptions.Asynchronous
+            );
 
             using var idle = new CancellationTokenSource(IdleTimeout);
-            try { await server.WaitForConnectionAsync(idle.Token); }
-            catch (OperationCanceledException) { return 0; } // idle timeout: exit cleanly
+            try
+            {
+                await server.WaitForConnectionAsync(idle.Token);
+            }
+            catch (OperationCanceledException)
+            {
+                return 0;
+            } // idle timeout: exit cleanly
 
             var keepRunning = await Handle(server, flaui);
-            try { server.Disconnect(); } catch { /* client may have already gone */ }
-            if (!keepRunning) return 0;
+            try
+            {
+                server.Disconnect();
+            }
+            catch
+            { /* client may have already gone */
+            }
+            if (!keepRunning)
+                return 0;
         }
     }
 
@@ -37,12 +55,24 @@ internal static class DaemonHost
         var writer = new StreamWriter(server) { AutoFlush = true };
 
         var line = await reader.ReadLineAsync();
-        if (line is null) return true;
+        if (line is null)
+            return true;
 
         DaemonRequest? req;
-        try { req = JsonSerializer.Deserialize<DaemonRequest>(line, Protocol.Json); }
-        catch (Exception ex) { await Reply(server, writer, Fail(ex.Message)); return true; }
-        if (req is null) { await Reply(server, writer, Fail("empty request")); return true; }
+        try
+        {
+            req = JsonSerializer.Deserialize<DaemonRequest>(line, Protocol.Json);
+        }
+        catch (Exception ex)
+        {
+            await Reply(server, writer, Fail(ex.Message));
+            return true;
+        }
+        if (req is null)
+        {
+            await Reply(server, writer, Fail("empty request"));
+            return true;
+        }
 
         switch (req.Cmd)
         {
@@ -59,38 +89,39 @@ internal static class DaemonHost
         }
     }
 
-    private static CommandResult Dispatch(Session s, DaemonRequest r) => r.Cmd switch
-    {
-        "launch" => s.Launch(r.Exe ?? "", r.Args ?? "", r.Inproc, r.Minimized),
-        "attach-pid" => s.AttachPid(r.Pid ?? 0),
-        "attach-process" => s.AttachProcess(r.Process ?? ""),
-        "attach-title" => s.AttachTitle(r.Title ?? ""),
-        "snapshot" => s.Snapshot(r.Ref, r.Depth ?? SnapshotBuilder.DefaultDepth),
-        "desktop" => s.SnapshotDesktop(r.Depth ?? 3),
-        "windows" => s.Windows(),
-        "window-select" => s.WindowSelect(r.Ref ?? ""),
-        "get" => s.Get(r.Ref ?? "", r.Property),
-        "screenshot" => s.Screenshot(r.Ref, r.Filename),
-        "ocr" => s.Ocr(r.Ref, r.Words, r.Lang),
-        "click" => s.Click(r.Ref ?? ""),
-        "click-at" => s.ClickAt(r.X ?? 0, r.Y ?? 0, r.Double, r.Right),
-        "dblclick" => s.DoubleClick(r.Ref ?? ""),
-        "rightclick" => s.RightClick(r.Ref ?? ""),
-        "hover" => s.Hover(r.Ref ?? ""),
-        "focus" => s.Focus(r.Ref ?? ""),
-        "check" => s.Check(r.Ref ?? ""),
-        "uncheck" => s.Uncheck(r.Ref ?? ""),
-        "toggle" => s.Toggle(r.Ref ?? ""),
-        "select" => s.Select(r.Ref ?? ""),
-        "expand" => s.Expand(r.Ref ?? ""),
-        "collapse" => s.Collapse(r.Ref ?? ""),
-        "type" => s.Type(r.Text ?? ""),
-        "fill" => s.Fill(r.Ref ?? "", r.Text ?? "", r.Submit),
-        "press" => s.Press(r.Key ?? "", r.Ref),
-        "wait" => s.Wait(r.Ref ?? "", r.TimeoutMs ?? 5000),
-        "batch" => Batch(s, r),
-        _ => CommandResult.Fail($"Unknown command '{r.Cmd}'"),
-    };
+    private static CommandResult Dispatch(Session s, DaemonRequest r) =>
+        r.Cmd switch
+        {
+            "launch" => s.Launch(r.Exe ?? "", r.Args ?? "", r.Inproc, r.Minimized),
+            "attach-pid" => s.AttachPid(r.Pid ?? 0),
+            "attach-process" => s.AttachProcess(r.Process ?? ""),
+            "attach-title" => s.AttachTitle(r.Title ?? ""),
+            "snapshot" => s.Snapshot(r.Ref, r.Depth ?? SnapshotBuilder.DefaultDepth),
+            "desktop" => s.SnapshotDesktop(r.Depth ?? 3),
+            "windows" => s.Windows(),
+            "window-select" => s.WindowSelect(r.Ref ?? ""),
+            "get" => s.Get(r.Ref ?? "", r.Property),
+            "screenshot" => s.Screenshot(r.Ref, r.Filename),
+            "ocr" => s.Ocr(r.Ref, r.Words, r.Lang),
+            "click" => s.Click(r.Ref ?? ""),
+            "click-at" => s.ClickAt(r.X ?? 0, r.Y ?? 0, r.Double, r.Right),
+            "dblclick" => s.DoubleClick(r.Ref ?? ""),
+            "rightclick" => s.RightClick(r.Ref ?? ""),
+            "hover" => s.Hover(r.Ref ?? ""),
+            "focus" => s.Focus(r.Ref ?? ""),
+            "check" => s.Check(r.Ref ?? ""),
+            "uncheck" => s.Uncheck(r.Ref ?? ""),
+            "toggle" => s.Toggle(r.Ref ?? ""),
+            "select" => s.Select(r.Ref ?? ""),
+            "expand" => s.Expand(r.Ref ?? ""),
+            "collapse" => s.Collapse(r.Ref ?? ""),
+            "type" => s.Type(r.Text ?? ""),
+            "fill" => s.Fill(r.Ref ?? "", r.Text ?? "", r.Submit),
+            "press" => s.Press(r.Key ?? "", r.Ref),
+            "wait" => s.Wait(r.Ref ?? "", r.TimeoutMs ?? 5000),
+            "batch" => Batch(s, r),
+            _ => CommandResult.Fail($"Unknown command '{r.Cmd}'"),
+        };
 
     /// <summary>Run a sequence of commands in one round-trip, stopping at the first failure.</summary>
     private static CommandResult Batch(Session s, DaemonRequest r)
@@ -99,16 +130,27 @@ internal static class DaemonHost
         foreach (var item in r.Batch ?? [])
         {
             last = Dispatch(s, item);
-            if (!last.Ok) return last;
+            if (!last.Ok)
+                return last;
         }
         return last;
     }
 
-    private static async Task Reply(NamedPipeServerStream server, StreamWriter writer, DaemonResponse response)
+    private static async Task Reply(
+        NamedPipeServerStream server,
+        StreamWriter writer,
+        DaemonResponse response
+    )
     {
         await writer.WriteLineAsync(JsonSerializer.Serialize(response, Protocol.Json));
         await writer.FlushAsync();
-        try { server.WaitForPipeDrain(); } catch { /* client read and left */ }
+        try
+        {
+            server.WaitForPipeDrain();
+        }
+        catch
+        { /* client read and left */
+        }
     }
 
     private static DaemonResponse Fail(string error) => new() { Ok = false, Error = error };

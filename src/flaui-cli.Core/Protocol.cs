@@ -37,10 +37,12 @@ public sealed class DaemonRequest
     public int? TimeoutMs { get; set; }
     public int? X { get; set; }
     public int? Y { get; set; }
+
     [SuppressMessage(
         "Naming",
         "CA1720:Identifier contains type name",
-        Justification = "Double-click, next to Right for right-click. Nothing outside this repository references it.")]
+        Justification = "Double-click, next to Right for right-click. Nothing outside this repository references it."
+    )]
     public bool Double { get; set; }
     public bool Right { get; set; }
     public bool Words { get; set; }
@@ -63,16 +65,17 @@ public sealed class DaemonResponse
     public string? Snapshot { get; set; }
     public string? Value { get; set; }
 
-    public static DaemonResponse From(CommandResult r) => new()
-    {
-        Ok = r.Ok,
-        Error = r.Error,
-        Note = r.Note,
-        WindowRef = r.WindowRef,
-        WindowTitle = r.WindowTitle,
-        FocusedRef = r.FocusedRef,
-        FocusedName = r.FocusedName,
-        Snapshot = r.Snapshot,
-        Value = r.Value,
-    };
+    public static DaemonResponse From(CommandResult r) =>
+        new()
+        {
+            Ok = r.Ok,
+            Error = r.Error,
+            Note = r.Note,
+            WindowRef = r.WindowRef,
+            WindowTitle = r.WindowTitle,
+            FocusedRef = r.FocusedRef,
+            FocusedName = r.FocusedName,
+            Snapshot = r.Snapshot,
+            Value = r.Value,
+        };
 }

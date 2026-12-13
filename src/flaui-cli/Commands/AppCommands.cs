@@ -17,7 +17,9 @@ public sealed class LaunchSettings : GlobalSettings
     public string[] Args { get; set; } = [];
 
     [CommandOption("--inproc")]
-    [Description("Load the in-process agent (WPF apps on .NET 8+): p-refs that work in the background and see UI the automation tree hides.")]
+    [Description(
+        "Load the in-process agent (WPF apps on .NET 8+): p-refs that work in the background and see UI the automation tree hides."
+    )]
     public bool Inproc { get; set; }
 
     [CommandOption("--minimized")]
@@ -27,9 +29,20 @@ public sealed class LaunchSettings : GlobalSettings
 
 public sealed class LaunchCommand : Command<LaunchSettings>
 {
-    public override int Execute(CommandContext context, LaunchSettings settings, CancellationToken cancellationToken)
+    public override int Execute(
+        CommandContext context,
+        LaunchSettings settings,
+        CancellationToken cancellationToken
+    )
     {
-        var request = new DaemonRequest { Cmd = "launch", Exe = settings.Exe, Args = string.Join(' ', settings.Args), Inproc = settings.Inproc, Minimized = settings.Minimized };
+        var request = new DaemonRequest
+        {
+            Cmd = "launch",
+            Exe = settings.Exe,
+            Args = string.Join(' ', settings.Args),
+            Inproc = settings.Inproc,
+            Minimized = settings.Minimized,
+        };
         return Renderer.Print(settings, DaemonClient.Send(settings.ResolveSession(), request));
     }
 }
@@ -51,12 +64,19 @@ public sealed class AttachSettings : GlobalSettings
 
 public sealed class AttachCommand : Command<AttachSettings>
 {
-    public override int Execute(CommandContext context, AttachSettings settings, CancellationToken cancellationToken)
+    public override int Execute(
+        CommandContext context,
+        AttachSettings settings,
+        CancellationToken cancellationToken
+    )
     {
         DaemonRequest request;
-        if (settings.Pid is { } pid) request = new DaemonRequest { Cmd = "attach-pid", Pid = pid };
-        else if (!string.IsNullOrWhiteSpace(settings.Process)) request = new DaemonRequest { Cmd = "attach-process", Process = settings.Process };
-        else if (!string.IsNullOrWhiteSpace(settings.Title)) request = new DaemonRequest { Cmd = "attach-title", Title = settings.Title };
+        if (settings.Pid is { } pid)
+            request = new DaemonRequest { Cmd = "attach-pid", Pid = pid };
+        else if (!string.IsNullOrWhiteSpace(settings.Process))
+            request = new DaemonRequest { Cmd = "attach-process", Process = settings.Process };
+        else if (!string.IsNullOrWhiteSpace(settings.Title))
+            request = new DaemonRequest { Cmd = "attach-title", Title = settings.Title };
         else
         {
             Console.Error.WriteLine("Error: pass one of --pid, --process, or --title.");

@@ -14,7 +14,8 @@ internal static class WindowHitTest
     public static bool BelongsToProcess(Point point, int processId)
     {
         var hwnd = WindowFromPoint(new POINT { X = point.X, Y = point.Y });
-        if (hwnd == IntPtr.Zero) return false;
+        if (hwnd == IntPtr.Zero)
+            return false;
         var threadId = GetWindowThreadProcessId(GetAncestor(hwnd, GA_ROOT), out var owner);
         return threadId != 0 && owner == processId;
     }

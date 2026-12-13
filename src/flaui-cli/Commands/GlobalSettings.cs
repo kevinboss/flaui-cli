@@ -20,7 +20,8 @@ public class GlobalSettings : CommandSettings
 
     public string ResolveSession()
     {
-        if (!string.IsNullOrWhiteSpace(Session)) return Session;
+        if (!string.IsNullOrWhiteSpace(Session))
+            return Session;
         var env = Environment.GetEnvironmentVariable("FLAUI_CLI_SESSION");
         return string.IsNullOrWhiteSpace(env) ? "default" : env;
     }

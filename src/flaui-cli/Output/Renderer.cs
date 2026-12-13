@@ -39,7 +39,8 @@ public static class Renderer
         {
             Console.WriteLine("### Snapshot");
             Console.Write(response.Snapshot);
-            if (!response.Snapshot.EndsWith('\n')) Console.WriteLine();
+            if (!response.Snapshot.EndsWith('\n'))
+                Console.WriteLine();
         }
         else if (!string.IsNullOrEmpty(response.Value))
         {
@@ -54,11 +55,26 @@ public static class Renderer
     }
 
     /// <summary>Prints the result of a command that runs without the daemon, honoring --raw / --json.</summary>
-    public static int Print(GlobalSettings settings, string? error, string? value = null, string? message = null)
+    public static int Print(
+        GlobalSettings settings,
+        string? error,
+        string? value = null,
+        string? message = null
+    )
     {
         if (settings.Json)
         {
-            Console.WriteLine(JsonSerializer.Serialize(new { ok = error is null, error, value }, Protocol.Json));
+            Console.WriteLine(
+                JsonSerializer.Serialize(
+                    new
+                    {
+                        ok = error is null,
+                        error,
+                        value,
+                    },
+                    Protocol.Json
+                )
+            );
             return error is null ? 0 : 1;
         }
 

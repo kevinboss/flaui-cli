@@ -21,12 +21,25 @@ public sealed class BatchSettings : GlobalSettings
 /// </summary>
 public sealed class BatchCommand : Command<BatchSettings>
 {
-    public override int Execute(CommandContext context, BatchSettings settings, CancellationToken cancellationToken)
+    public override int Execute(
+        CommandContext context,
+        BatchSettings settings,
+        CancellationToken cancellationToken
+    )
     {
-        var json = settings.File is not null ? System.IO.File.ReadAllText(settings.File) : Console.In.ReadToEnd();
+        var json = settings.File is not null
+            ? System.IO.File.ReadAllText(settings.File)
+            : Console.In.ReadToEnd();
         List<DaemonRequest>? items;
-        try { items = JsonSerializer.Deserialize<List<DaemonRequest>>(json, Protocol.Json); }
-        catch (Exception ex) { Console.Error.WriteLine($"Error: invalid batch JSON: {ex.Message}"); return 1; }
+        try
+        {
+            items = JsonSerializer.Deserialize<List<DaemonRequest>>(json, Protocol.Json);
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: invalid batch JSON: {ex.Message}");
+            return 1;
+        }
 
         var request = new DaemonRequest { Cmd = "batch", Batch = items ?? [] };
         return Renderer.Print(settings, DaemonClient.Send(settings.ResolveSession(), request));

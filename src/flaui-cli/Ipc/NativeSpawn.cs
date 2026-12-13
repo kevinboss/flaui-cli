@@ -20,18 +20,33 @@ internal static class NativeSpawn
         var startup = new STARTUPINFO { cb = Marshal.SizeOf<STARTUPINFO>() };
 
         var ok = CreateProcessW(
-            null, commandLine, IntPtr.Zero, IntPtr.Zero,
-            bInheritHandles: false, DETACHED_PROCESS, IntPtr.Zero, null,
-            ref startup, out var info);
+            null,
+            commandLine,
+            IntPtr.Zero,
+            IntPtr.Zero,
+            bInheritHandles: false,
+            DETACHED_PROCESS,
+            IntPtr.Zero,
+            null,
+            ref startup,
+            out var info
+        );
 
         if (!ok)
-            throw new IOException($"Failed to spawn daemon (Win32 error {Marshal.GetLastWin32Error()}).");
+            throw new IOException(
+                $"Failed to spawn daemon (Win32 error {Marshal.GetLastWin32Error()})."
+            );
 
         CloseHandle(info.hProcess);
         CloseHandle(info.hThread);
     }
 
-    [DllImport("kernel32.dll", EntryPoint = "CreateProcessW", SetLastError = true, CharSet = CharSet.Unicode)]
+    [DllImport(
+        "kernel32.dll",
+        EntryPoint = "CreateProcessW",
+        SetLastError = true,
+        CharSet = CharSet.Unicode
+    )]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static extern bool CreateProcessW(
         string? lpApplicationName,
@@ -43,7 +58,8 @@ internal static class NativeSpawn
         IntPtr lpEnvironment,
         string? lpCurrentDirectory,
         ref STARTUPINFO lpStartupInfo,
-        out PROCESS_INFORMATION lpProcessInformation);
+        out PROCESS_INFORMATION lpProcessInformation
+    );
 
     [DllImport("kernel32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
@@ -56,12 +72,20 @@ internal static class NativeSpawn
         public string? lpReserved;
         public string? lpDesktop;
         public string? lpTitle;
-        public int dwX, dwY, dwXSize, dwYSize, dwXCountChars, dwYCountChars, dwFillAttribute;
+        public int dwX,
+            dwY,
+            dwXSize,
+            dwYSize,
+            dwXCountChars,
+            dwYCountChars,
+            dwFillAttribute;
         public int dwFlags;
         public short wShowWindow;
         public short cbReserved2;
         public IntPtr lpReserved2;
-        public IntPtr hStdInput, hStdOutput, hStdError;
+        public IntPtr hStdInput,
+            hStdOutput,
+            hStdError;
     }
 
     [StructLayout(LayoutKind.Sequential)]

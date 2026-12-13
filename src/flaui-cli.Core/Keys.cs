@@ -5,7 +5,9 @@ namespace FlauiCli.Core;
 /// <summary>Maps friendly key names (Enter, Tab, ArrowDown, F5, …) to UIA virtual key codes.</summary>
 public static class Keys
 {
-    private static readonly Dictionary<string, VirtualKeyShort> Map = new(StringComparer.OrdinalIgnoreCase)
+    private static readonly Dictionary<string, VirtualKeyShort> Map = new(
+        StringComparer.OrdinalIgnoreCase
+    )
     {
         ["enter"] = VirtualKeyShort.RETURN,
         ["return"] = VirtualKeyShort.RETURN,
@@ -43,7 +45,8 @@ public static class Keys
         ["f12"] = VirtualKeyShort.F12,
     };
 
-    public static bool TryResolve(string name, out VirtualKeyShort key) => Map.TryGetValue(name.Trim(), out key);
+    public static bool TryResolve(string name, out VirtualKeyShort key) =>
+        Map.TryGetValue(name.Trim(), out key);
 
     public static string KnownNames => string.Join(", ", Map.Keys);
 }

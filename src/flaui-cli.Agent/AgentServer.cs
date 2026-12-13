@@ -15,7 +15,8 @@ internal static class AgentServer
 {
     private static readonly TimeSpan DispatchTimeout = TimeSpan.FromSeconds(15);
 
-    public static void Start() => new Thread(Serve) { IsBackground = true, Name = "flaui-cli-agent" }.Start();
+    public static void Start() =>
+        new Thread(Serve) { IsBackground = true, Name = "flaui-cli-agent" }.Start();
 
     private static void Serve()
     {
@@ -29,35 +30,57 @@ internal static class AgentServer
                 var reader = new StreamReader(pipe);
                 var writer = new StreamWriter(pipe) { AutoFlush = true };
                 var line = reader.ReadLine();
-                if (line is null) continue;
+                if (line is null)
+                    continue;
                 writer.WriteLine(JsonSerializer.Serialize(Handle(line), AgentProtocol.Json));
-                try { pipe.WaitForPipeDrain(); } catch (IOException) { }
+                try
+                {
+                    pipe.WaitForPipeDrain();
+                }
+                catch (IOException) { }
             }
-            catch (IOException)
-            {
-            }
+            catch (IOException) { }
         }
     }
 
     private static AgentResponse Handle(string line)
     {
         AgentRequest? request;
-        try { request = JsonSerializer.Deserialize<AgentRequest>(line, AgentProtocol.Json); }
-        catch (JsonException ex) { return AgentResponse.Fail("invalid request: " + ex.Message); }
-        if (request is null) return AgentResponse.Fail("empty request");
-        if (request.Cmd == "ping") return new AgentResponse { Value = Application.Current is null ? "starting" : "ready" };
-
-        var app = Application.Current;
-        if (app is null) return AgentResponse.Fail("No WPF Application in this process (in-process mode supports WPF apps only).");
-
-        var priority = request.Cmd == "tree" ? DispatcherPriority.Background : DispatcherPriority.Normal;
         try
         {
-            return app.Dispatcher.Invoke(() => WpfAutomation.Run(request), priority, CancellationToken.None, DispatchTimeout);
+            request = JsonSerializer.Deserialize<AgentRequest>(line, AgentProtocol.Json);
+        }
+        catch (JsonException ex)
+        {
+            return AgentResponse.Fail("invalid request: " + ex.Message);
+        }
+        if (request is null)
+            return AgentResponse.Fail("empty request");
+        if (request.Cmd == "ping")
+            return new AgentResponse { Value = Application.Current is null ? "starting" : "ready" };
+
+        var app = Application.Current;
+        if (app is null)
+            return AgentResponse.Fail(
+                "No WPF Application in this process (in-process mode supports WPF apps only)."
+            );
+
+        var priority =
+            request.Cmd == "tree" ? DispatcherPriority.Background : DispatcherPriority.Normal;
+        try
+        {
+            return app.Dispatcher.Invoke(
+                () => WpfAutomation.Run(request),
+                priority,
+                CancellationToken.None,
+                DispatchTimeout
+            );
         }
         catch (TimeoutException)
         {
-            return AgentResponse.Fail($"The app's UI thread did not respond within {DispatchTimeout.TotalSeconds:0} s.");
+            return AgentResponse.Fail(
+                $"The app's UI thread did not respond within {DispatchTimeout.TotalSeconds:0} s."
+            );
         }
         catch (Exception ex)
         {

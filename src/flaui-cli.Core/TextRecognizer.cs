@@ -21,19 +21,35 @@ public static class TextRecognizer
     public static string Read(Bitmap capture, Point origin, bool words, string? language)
     {
         var engine = CreateEngine(language);
-        var scale = Math.Min(MaxUpscale, (double)OcrEngine.MaxImageDimension / Math.Max(capture.Width, capture.Height));
+        var scale = Math.Min(
+            MaxUpscale,
+            (double)OcrEngine.MaxImageDimension / Math.Max(capture.Width, capture.Height)
+        );
 
         using var scaled = Scale(capture, scale);
-        var result = engine.RecognizeAsync(ToSoftwareBitmap(scaled)).AsTask().GetAwaiter().GetResult();
+        var result = engine
+            .RecognizeAsync(ToSoftwareBitmap(scaled))
+            .AsTask()
+            .GetAwaiter()
+            .GetResult();
 
         var sb = new StringBuilder();
         foreach (var line in result.Lines)
         {
             var rects = line.Words.Select(w => w.BoundingRect).ToList();
-            sb.Append("- line \"").Append(Escape(line.Text)).Append("\" [at=").Append(Center(rects, origin, scale)).Append("]\n");
-            if (!words) continue;
+            sb.Append("- line \"")
+                .Append(Escape(line.Text))
+                .Append("\" [at=")
+                .Append(Center(rects, origin, scale))
+                .Append("]\n");
+            if (!words)
+                continue;
             foreach (var word in line.Words)
-                sb.Append("  - word \"").Append(Escape(word.Text)).Append("\" [at=").Append(Center([word.BoundingRect], origin, scale)).Append("]\n");
+                sb.Append("  - word \"")
+                    .Append(Escape(word.Text))
+                    .Append("\" [at=")
+                    .Append(Center([word.BoundingRect], origin, scale))
+                    .Append("]\n");
         }
         return sb.Length > 0 ? sb.ToString() : "(no text recognized)\n";
     }
@@ -43,16 +59,24 @@ public static class TextRecognizer
         var engine = string.IsNullOrWhiteSpace(language)
             ? OcrEngine.TryCreateFromUserProfileLanguages()
             : OcrEngine.TryCreateFromLanguage(new Language(language));
-        if (engine != null) return engine;
+        if (engine != null)
+            return engine;
 
-        var installed = string.Join(", ", OcrEngine.AvailableRecognizerLanguages.Select(l => l.LanguageTag));
+        var installed = string.Join(
+            ", ",
+            OcrEngine.AvailableRecognizerLanguages.Select(l => l.LanguageTag)
+        );
         throw new InvalidOperationException(
-            $"No OCR engine for {(string.IsNullOrWhiteSpace(language) ? "the user profile languages" : $"'{language}'")}. Installed OCR languages: {installed}");
+            $"No OCR engine for {(string.IsNullOrWhiteSpace(language) ? "the user profile languages" : $"'{language}'")}. Installed OCR languages: {installed}"
+        );
     }
 
     private static Bitmap Scale(Bitmap source, double scale)
     {
-        var target = new Bitmap(Math.Max(1, (int)Math.Round(source.Width * scale)), Math.Max(1, (int)Math.Round(source.Height * scale)));
+        var target = new Bitmap(
+            Math.Max(1, (int)Math.Round(source.Width * scale)),
+            Math.Max(1, (int)Math.Round(source.Height * scale))
+        );
         using var g = Graphics.FromImage(target);
         g.InterpolationMode = InterpolationMode.HighQualityBicubic;
         g.DrawImage(source, 0, 0, target.Width, target.Height);
@@ -64,11 +88,23 @@ public static class TextRecognizer
         using var png = new MemoryStream();
         bitmap.Save(png, ImageFormat.Png);
         png.Position = 0;
-        var decoder = BitmapDecoder.CreateAsync(png.AsRandomAccessStream()).AsTask().GetAwaiter().GetResult();
-        return decoder.GetSoftwareBitmapAsync(BitmapPixelFormat.Bgra8, BitmapAlphaMode.Premultiplied).AsTask().GetAwaiter().GetResult();
+        var decoder = BitmapDecoder
+            .CreateAsync(png.AsRandomAccessStream())
+            .AsTask()
+            .GetAwaiter()
+            .GetResult();
+        return decoder
+            .GetSoftwareBitmapAsync(BitmapPixelFormat.Bgra8, BitmapAlphaMode.Premultiplied)
+            .AsTask()
+            .GetAwaiter()
+            .GetResult();
     }
 
-    private static string Center(IReadOnlyList<Windows.Foundation.Rect> rects, Point origin, double scale)
+    private static string Center(
+        IReadOnlyList<Windows.Foundation.Rect> rects,
+        Point origin,
+        double scale
+    )
     {
         var left = rects.Min(r => r.X);
         var top = rects.Min(r => r.Y);
