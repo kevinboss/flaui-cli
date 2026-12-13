@@ -1,3 +1,0 @@
-[*.cs]
-# Double is the double-click option, and no other assembly references this app.
-dotnet_diagnostic.CA1720.severity = none

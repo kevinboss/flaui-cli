@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -36,6 +37,10 @@ public sealed class DaemonRequest
     public int? TimeoutMs { get; set; }
     public int? X { get; set; }
     public int? Y { get; set; }
+    [SuppressMessage(
+        "Naming",
+        "CA1720:Identifier contains type name",
+        Justification = "Double-click, next to Right for right-click. Nothing outside this repository references it.")]
     public bool Double { get; set; }
     public bool Right { get; set; }
     public bool Words { get; set; }

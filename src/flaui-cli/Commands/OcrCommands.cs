@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using FlauiCli.Core;
 using FlauiCli.Ipc;
 using FlauiCli.Output;
@@ -37,6 +38,10 @@ public sealed class ClickAtSettings : GlobalSettings
     [Description("Screen y coordinate.")]
     public int Y { get; set; }
 
+    [SuppressMessage(
+        "Naming",
+        "CA1720:Identifier contains type name",
+        Justification = "Double-click, next to Right for right-click. Nothing outside this repository references it.")]
     [CommandOption("--double")]
     [Description("Double-click instead of a single click.")]
     public bool Double { get; set; }
