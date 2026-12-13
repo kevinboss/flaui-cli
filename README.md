@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/icon.png" width="120" alt="flaui-cli logo">
+</p>
+
 <h1 align="center">flaui-cli</h1>
 
 <p align="center">
