@@ -8,12 +8,12 @@ embedded in-process WPF agent targets `net8.0-windows`.
 
 - Windows
 - [Git](https://git-scm.com/downloads)
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+- [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0), the version `global.json` pins
 
 ## Build and publish
 
 ```bash
-dotnet build src/flaui-cli.slnx
+dotnet build flaui-cli.slnx
 dotnet run --project src/flaui-cli -- <command>
 dotnet publish src/flaui-cli/flaui-cli.csproj -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -o publish
 ```
@@ -27,7 +27,7 @@ global tools reject.
 
 ## Manual verification
 
-The solution in `src/flaui-cli.slnx` has no automated test project yet. Verify
+The solution in `flaui-cli.slnx` has no automated test project yet. Verify
 changes manually against a Windows desktop app such as `notepad.exe` or by
 building and launching the sample WPF application:
 

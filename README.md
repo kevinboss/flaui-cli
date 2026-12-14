@@ -61,6 +61,6 @@ agent.
 
 ## How to contribute
 
-Building requires Windows, Git, and the .NET 10 SDK. Fork, make your changes,
+Building requires Windows, Git, and the .NET 11 SDK. Fork, make your changes,
 and open a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md) for build
 commands, manual verification, and commit conventions.

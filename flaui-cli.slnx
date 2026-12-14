@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/flaui-cli.Agent/flaui-cli.Agent.csproj" />
+  <Project Path="src/flaui-cli.Core/flaui-cli.Core.csproj" />
+  <Project Path="src/flaui-cli/flaui-cli.csproj" />
+</Solution>
