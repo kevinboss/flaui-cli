@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/UI%20Automation-FlaUI%20(UIA3)-6E4AFF" alt="FlaUI (UIA3)">
   <a href="https://github.com/kevinboss/maple"><img src="https://img.shields.io/scoop/v/flaui-cli?bucket=https://github.com/kevinboss/maple" alt="Scoop"></a>
   <a href="https://github.com/microsoft/winget-pkgs/tree/master/manifests/k/kevinboss/flaui-cli"><img src="https://img.shields.io/badge/winget-kevinboss.flaui--cli-0078D4?logo=windows&logoColor=white" alt="winget"></a>
-  <a href="https://github.com/kevinboss/flaui-cli/actions/workflows/publish.yaml"><img src="https://img.shields.io/github/actions/workflow/status/kevinboss/flaui-cli/publish.yaml?label=CI" alt="CI"></a>
+  <a href="https://github.com/kevinboss/flaui-cli/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/kevinboss/flaui-cli/ci.yml?label=CI" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/kevinboss/flaui-cli" alt="License"></a>
   <a href="https://github.com/kevinboss/heartbeat"><img src="https://raw.githubusercontent.com/kevinboss/heartbeat/main/badges/kevinboss_flaui-cli.svg" alt="Heartbeat"></a>
 </p>

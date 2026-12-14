@@ -10,7 +10,7 @@ embedded in-process WPF agent targets `net8.0-windows`.
 - [Git](https://git-scm.com/downloads)
 - [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0), the version `global.json` pins
 
-## Build and publish
+## Building
 
 ```bash
 dotnet build flaui-cli.slnx
@@ -50,20 +50,15 @@ dotnet build samples/DemoWpfApp/DemoWpfApp.csproj
 
 ## Releases
 
-Publishing a GitHub release triggers `.github/workflows/publish.yaml` on
-`windows-latest`. The workflow publishes a self-contained single-file `win-x64`
-build stamped with the release tag version and attaches both
-`flaui-cli-<tag>-win-x64.zip` and `flaui-cli.exe` to the release.
+Publishing a GitHub release runs `.github/workflows/publish.yaml`.
+It runs the checks of `ci.yml` first.
+Then it builds a self-contained single-file `win-x64` binary, stamped with the version from the release tag.
+It attaches `flaui-cli-<tag>-win-x64.zip`, `flaui-cli.exe` and a `SHA256SUMS` file to the release.
+Once the build is attached, `winget.yml` submits it to winget.
+The Scoop manifest in the maple bucket picks up the new release by itself.
 
 ## Pull requests
 
-Commit messages follow
-[Conventional Commits](https://www.conventionalcommits.org/):
-`type(scope): summary`, with a lowercase type, an imperative summary, and no
-trailing period. Types in use are `feat`, `fix`, `docs`, and `chore` (with
-`chore(deps)` for dependency updates), plus `refactor`, `test`, `build`, and
-`ci` where they fit. Breaking changes add `!` after the type and a
-`BREAKING CHANGE:` footer.
-
-Open a pull request once your changes build cleanly and have been verified
-manually.
+Keep each pull request to one topic, and verify it as described in [Manual verification](#manual-verification) before you open it.
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/).
+Enable the pre-commit hook once per clone with `git config core.hooksPath .githooks`: it formats the staged C# with CSharpier.
