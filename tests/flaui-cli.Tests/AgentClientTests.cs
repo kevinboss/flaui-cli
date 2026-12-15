@@ -24,7 +24,7 @@ public class AgentClientTests
                 Cmd = "fill",
                 Ref = "p3",
                 Text = "say \"hi\"\nthen leave",
-                Key = "Enter",
+                VirtualKey = 0x0D,
                 Depth = 4,
             }
         );
@@ -34,7 +34,7 @@ public class AgentClientTests
         Assert.Equal("fill", request.Cmd);
         Assert.Equal("p3", request.Ref);
         Assert.Equal("say \"hi\"\nthen leave", request.Text);
-        Assert.Equal("Enter", request.Key);
+        Assert.Equal(0x0D, request.VirtualKey);
         Assert.Equal(4, request.Depth);
         Assert.True(reply.Ok);
         Assert.Null(reply.Error);

@@ -1,3 +1,4 @@
+using System.Windows.Input;
 using FlaUI.Core.WindowsAPI;
 using FlauiCli.Core;
 
@@ -34,9 +35,20 @@ public class KeysTests
     [InlineData("F13")]
     [InlineData("Ctrl+A")]
     [InlineData("Arrow Down")]
+    [InlineData("5")]
     public void Unsupported_name_is_rejected(string name)
     {
         Assert.False(Keys.TryResolve(name, out _));
+    }
+
+    [Fact]
+    public void Every_known_name_maps_to_a_key_the_wpf_agent_can_raise()
+    {
+        Assert.All(Keys.KnownNames.Split(", "), name =>
+        {
+            Assert.True(Keys.TryResolve(name, out var vk));
+            Assert.NotEqual(Key.None, KeyInterop.KeyFromVirtualKey((int)vk));
+        });
     }
 
     [Fact]

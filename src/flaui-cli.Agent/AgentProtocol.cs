@@ -24,7 +24,7 @@ public sealed class AgentRequest
     public string Cmd { get; set; } = "";
     public string? Ref { get; set; }
     public string? Text { get; set; }
-    public string? Key { get; set; }
+    public int? VirtualKey { get; set; }
     public int? Depth { get; set; }
 }
 

@@ -429,7 +429,12 @@ public sealed class Session : IDisposable
         }
         var filled = ViaAgent("fill", r, $"fill {r}", text: text);
         return submit && filled.Ok
-            ? ViaAgent("key", r, $"fill {r} and press Enter", key: "Enter")
+            ? ViaAgent(
+                "key",
+                r,
+                $"fill {r} and press Enter",
+                virtualKey: (int)VirtualKeyShort.RETURN
+            )
             : filled;
     }
 
@@ -439,14 +444,17 @@ public sealed class Session : IDisposable
     /// </summary>
     public CommandResult Press(string keyName, string? reference)
     {
+        if (!Keys.TryResolve(keyName, out var vk))
+            return CommandResult.Fail($"Unknown key '{keyName}'. Known keys: {Keys.KnownNames}");
         if (reference != null && IsAgentRef(reference))
-            return ViaAgent("key", reference, $"press {keyName} on {reference}", key: keyName);
+            return ViaAgent(
+                "key",
+                reference,
+                $"press {keyName} on {reference}",
+                virtualKey: (int)vk
+            );
         return Exec(() =>
         {
-            if (!Keys.TryResolve(keyName, out var vk))
-                return CommandResult.Fail(
-                    $"Unknown key '{keyName}'. Known keys: {Keys.KnownNames}"
-                );
             if (reference != null)
             {
                 var el = _registry.Resolve(reference);
@@ -535,7 +543,7 @@ public sealed class Session : IDisposable
         string reference,
         string note,
         string? text = null,
-        string? key = null
+        int? virtualKey = null
     ) =>
         Exec(() =>
         {
@@ -547,7 +555,7 @@ public sealed class Session : IDisposable
                     Cmd = cmd,
                     Ref = reference,
                     Text = text,
-                    Key = key,
+                    VirtualKey = virtualKey,
                 }
             );
             return reply.Ok ? BuildResult(note) : CommandResult.Fail(reply.Error ?? "agent error");

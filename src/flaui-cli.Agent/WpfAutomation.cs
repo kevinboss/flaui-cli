@@ -48,7 +48,7 @@ internal static class WpfAutomation
                 Pattern<IExpandCollapseProvider>(el, PatternInterface.ExpandCollapse).Collapse()
             ),
             "focus" => Act(r.Ref, Focus),
-            "key" => Act(r.Ref, el => PressKey(el, r.Key ?? "")),
+            "key" => Act(r.Ref, el => PressKey(el, r.VirtualKey)),
             _ => AgentResponse.Fail($"Unknown agent command '{r.Cmd}'."),
         };
 
@@ -415,13 +415,11 @@ internal static class WpfAutomation
             throw new InvalidOperationException($"{el.GetType().Name} did not accept focus.");
     }
 
-    private static void PressKey(UIElement el, string keyName)
+    private static void PressKey(UIElement el, int? virtualKey)
     {
-        var name = keyName.StartsWith("Arrow", StringComparison.OrdinalIgnoreCase)
-            ? keyName[5..]
-            : keyName;
-        if (!Enum.TryParse<Key>(name, true, out var key))
-            throw new InvalidOperationException($"Unknown key '{keyName}'.");
+        var key = virtualKey is { } vk ? KeyInterop.KeyFromVirtualKey(vk) : Key.None;
+        if (key == Key.None)
+            throw new InvalidOperationException($"Unknown virtual key {virtualKey}.");
         var source = PresentationSource.FromVisual(el)
             ?? throw new InvalidOperationException("Element is not attached to a window.");
 
