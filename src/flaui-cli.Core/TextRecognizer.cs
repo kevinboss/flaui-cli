@@ -100,7 +100,7 @@ public static class TextRecognizer
             .GetResult();
     }
 
-    private static string Center(
+    internal static string Center(
         IReadOnlyList<Windows.Foundation.Rect> rects,
         Point origin,
         double scale

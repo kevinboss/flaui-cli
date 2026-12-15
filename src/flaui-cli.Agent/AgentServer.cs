@@ -43,7 +43,7 @@ internal static class AgentServer
         }
     }
 
-    private static AgentResponse Handle(string line)
+    internal static AgentResponse Handle(string line)
     {
         AgentRequest? request;
         try

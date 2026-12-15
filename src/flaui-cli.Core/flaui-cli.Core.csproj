@@ -7,4 +7,7 @@
     <PackageReference Include="FlaUI.Core" />
     <PackageReference Include="FlaUI.UIA3" />
   </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="flaui-cli.Tests" />
+  </ItemGroup>
 </Project>

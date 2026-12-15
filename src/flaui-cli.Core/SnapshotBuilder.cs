@@ -150,9 +150,9 @@ public static class SnapshotBuilder
 
     private static string Pad(int indent) => new(' ', indent * 2);
 
-    private static string Truncate(string s) =>
+    internal static string Truncate(string s) =>
         s.Length <= MaxNameLength ? s : s[..MaxNameLength] + "…";
 
-    private static string Escape(string s) =>
+    internal static string Escape(string s) =>
         s.Replace("\\", "\\\\").Replace("\"", "\\\"").Replace("\r", " ").Replace("\n", " ");
 }

@@ -10,10 +10,11 @@ embedded in-process WPF agent targets `net8.0-windows`.
 - [Git](https://git-scm.com/downloads)
 - [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0), the version `global.json` pins
 
-## Building
+## Building and testing
 
 ```bash
 dotnet build flaui-cli.slnx
+dotnet test --project tests/flaui-cli.Tests
 dotnet run --project src/flaui-cli -- <command>
 dotnet publish src/flaui-cli/flaui-cli.csproj -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -o publish
 ```
@@ -25,11 +26,12 @@ on your `PATH`.
 global tool because FlaUI requires a `-windows` target framework, which .NET
 global tools reject.
 
+The tests in `tests/flaui-cli.Tests` cover the logic that runs without a live UI: the daemon and agent wire protocols, key names, ref routing, and the snapshot and OCR text helpers.
+
 ## Manual verification
 
-The solution in `flaui-cli.slnx` has no automated test project yet. Verify
-changes manually against a Windows desktop app such as `notepad.exe` or by
-building and launching the sample WPF application:
+Verify changes to UI Automation, the in-process agent's WPF tree, OCR or the CLI commands by hand, since the automated tests drive no real window.
+Try your changes against a Windows desktop app such as `notepad.exe`, or build and launch the sample WPF application:
 
 ```bash
 dotnet build samples/DemoWpfApp/DemoWpfApp.csproj
@@ -44,6 +46,7 @@ dotnet build samples/DemoWpfApp/DemoWpfApp.csproj
   client and deployer.
 - `src/flaui-cli.Agent/`: Embedded .NET 8 WPF startup hook agent served over a
   named pipe.
+- `tests/flaui-cli.Tests/`: xUnit tests for the logic that needs no live UI.
 - `samples/DemoWpfApp/`: Sample WPF application for manual testing.
 - `skill/SKILL.md`: Claude Code skill embedded as a resource in `flaui-cli.exe`
   for `flaui-cli skill install`.
@@ -59,6 +62,7 @@ The Scoop manifest in the maple bucket picks up the new release by itself.
 
 ## Pull requests
 
-Keep each pull request to one topic, and verify it as described in [Manual verification](#manual-verification) before you open it.
+Keep each pull request to one topic.
+Before you open it, run the tests and verify what they do not cover as described in [Manual verification](#manual-verification).
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/).
 Enable the pre-commit hook once per clone with `git config core.hooksPath .githooks`: it formats the staged C# with CSharpier.

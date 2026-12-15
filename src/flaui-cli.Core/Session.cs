@@ -513,7 +513,7 @@ public sealed class Session : IDisposable
         });
     }
 
-    private static bool IsAgentRef(string? reference) =>
+    internal static bool IsAgentRef(string? reference) =>
         reference is { Length: > 1 }
         && reference[0] == 'p'
         && reference.Skip(1).All(char.IsAsciiDigit);
@@ -718,7 +718,7 @@ public sealed class Session : IDisposable
     private static CommandResult Unknown(string reference) =>
         CommandResult.Fail($"Unknown ref '{reference}'. Run 'snapshot' to refresh element refs.");
 
-    private static CommandResult Stale(string reference, Exception ex)
+    internal static CommandResult Stale(string reference, Exception ex)
     {
         var comish =
             ex is COMException

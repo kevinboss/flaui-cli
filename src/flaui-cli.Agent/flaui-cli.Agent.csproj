@@ -7,4 +7,7 @@
     <RootNamespace>FlauiCli.Agent</RootNamespace>
     <AssemblyName>flaui-cli.Agent</AssemblyName>
   </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="flaui-cli.Tests" />
+  </ItemGroup>
 </Project>

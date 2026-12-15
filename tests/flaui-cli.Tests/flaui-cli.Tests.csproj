@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>FlauiCli.Tests</RootNamespace>
+    <AssemblyName>flaui-cli.Tests</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\flaui-cli.Core\flaui-cli.Core.csproj" />
+    <ProjectReference Include="..\..\src\flaui-cli.Agent\flaui-cli.Agent.csproj" />
+  </ItemGroup>
+</Project>

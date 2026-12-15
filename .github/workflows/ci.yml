@@ -28,3 +28,6 @@ jobs:
 
       - name: Build
         run: dotnet build flaui-cli.slnx -c Release
+
+      - name: Test
+        run: dotnet test --project tests/flaui-cli.Tests
