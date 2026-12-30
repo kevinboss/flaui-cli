@@ -54,7 +54,7 @@ flaui-cli get w1e3 value              # read a property
 flaui-cli close                       # close the session
 ```
 
-See [docs/commands.md](docs/commands.md) for all commands (including sessions, OCR, batching, and the Claude Code skill), [docs/in-process-agent.md](docs/in-process-agent.md) for the WPF in-process agent, and [docs/privacy.md](docs/privacy.md) for how local data and captures are handled.
+See [docs/commands.md](docs/commands.md) for all commands (including sessions, OCR, batching, and the Claude Code skill), [docs/in-process-agent.md](docs/in-process-agent.md) for the WPF in-process agent, and [PRIVACY.md](PRIVACY.md) for how local data and captures are handled.
 
 ## How to contribute
 
