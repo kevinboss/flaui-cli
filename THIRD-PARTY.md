@@ -1,6 +1,6 @@
 # Third-party notices
 
-flaui-cli itself is licensed under the [MIT licence](LICENSE).
+flaui-cli itself is licensed under [GPL-3.0](LICENSE).
 This file lists what it contains that is not its own.
 
 ## Fluent UI System Icons
